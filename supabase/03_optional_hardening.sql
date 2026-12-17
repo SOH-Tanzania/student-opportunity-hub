@@ -1,0 +1,4 @@
+-- Optional hardening: prevent admins from promoting themselves through the UI.
+-- Admin membership is managed manually by a trusted project owner in SQL.
+-- The current policies intentionally do not grant INSERT/UPDATE/DELETE on admin_users.
+-- Keep Supabase service_role/secret keys server-side only.
