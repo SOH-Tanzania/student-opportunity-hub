@@ -199,7 +199,88 @@ function App(){
 
       <section className="section" id="categories"><div className="container"><div className="section-head"><div><div className="kicker">{t("EXPLORE BY INTEREST","TAFUTA KWA KUNDI")}</div><h2>{t("What opportunity are you looking for?","Unatafuta fursa ya aina gani?")}</h2><p>{t("Choose a category to discover opportunities that match your goals.","Chagua kundi ili kuona fursa zinazolingana na malengo yako.")}</p></div></div><div className="category-grid">{categories.map(c=><button key={c[0]} className={"category "+(catFilter===c[0]?"active":"")} onClick={()=>{setCatFilter(catFilter===c[0]?"":c[0]);document.getElementById("opportunities").scrollIntoView({behavior:"smooth"})}}><span>{c[3]}</span><div><b>{sw?c[2]:c[1]}</b><small>{t("Explore opportunities","Chunguza fursa")}</small></div></button>)}</div></div></section>
 
-      <section className="section listings" id="opportunities"><div className="container"><div className="section-head"><div><div className="kicker">{t("OPPORTUNITY DIRECTORY","ORODHA YA FURSA")}</div><h2>{t("Explore opportunities","Chunguza fursa")}</h2><p>{t("Browse genuine opportunities that have been reviewed before publication.","Chunguza fursa zilizopitiwa kabla ya kuchapishwa.")}</p></div><button className="refresh-btn" onClick={loadPublic}><RefreshCw size={15}/>{t("Refresh","Sasisha")}</button></div><div className="filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Search title or organization","Tafuta jina au taasisi")}/><select value={catFilter} onChange={e=>setCatFilter(e.target.value)}><option value="">{t("All categories","Makundi yote")}</option>{cats.map(c=><option key={c.id} value={c.slug}>{sw?c.name_sw:c.name_en}</option>)}</select><select value={countryFilter} onChange={e=>setCountryFilter(e.target.value)}><option value="">{t("All countries","Nchi zote")}</option>{[...new Set(items.map(x=>x.country).filter(Boolean))].sort().map(x=><option key={x}>{x}</option>)}</select><button className="clear-btn" onClick={()=>{setQuery("");setCatFilter("");setCountryFilter("")}}>{t("Clear","Ondoa")}</button></div><div className="result-count">{loading?t("Loading opportunities...","Inapakia fursa..."):`${filtered.length} ${t("verified opportunities","fursa zilizohakikiwa")}`}</div><div className="opportunity-grid">{filtered.map(o=><article className="opp-card" key={o.id}>{o.image_url&&<img src={o.image_url} alt={`${o.title} poster`} style={{width:"100%",maxHeight:"190px",objectFit:"contain",borderRadius:"10px",marginBottom:"14px"}}/>}<div className="card-top"><span className="pill">{sw?o.categories?.name_sw:o.categories?.name_en}</span><span className="verified"><ShieldCheck size={13}/> {t("Verified","Imethibitishwa")}</span></div><h3>{o.title}</h3><div className="org">{o.organization}</div><p>{o.description_short}</p><div className="card-meta"><span>◎ {o.location||o.country||"—"}</span><span>◷ {t("Deadline","Mwisho")}: {o.deadline||t("Not specified","Haijaainishwa")}</span></div><button className="text-action" onClick={()=>setSelected(o)}>{t("View details","Angalia maelezo")} →</button></article>)}{!loading&&filtered.length===0&&<div className="empty">{t("No verified opportunities are currently available. Please check again soon.","Kwa sasa hakuna fursa zilizohakikiwa. Tafadhali tembelea tena baadaye.")}</div>}</div></div></section>
+      
+<section className="section latest-section" id="latest-opportunities">
+  <div className="container">
+    <div className="section-head">
+      <div>
+        <div className="kicker">
+          {t("RECENTLY ADDED", "ZILIZOONGEZWA HIVI KARIBUNI")}
+        </div>
+        <h2>
+          {t("Latest Opportunities", "Fursa Mpya")}
+        </h2>
+        <p>
+          {t(
+            "Explore the latest verified opportunities selected for students.",
+            "Chunguza fursa mpya zilizohakikiwa kwa ajili ya wanachuo."
+          )}
+        </p>
+      </div>
+      <button
+        className="refresh-btn"
+        onClick={() => document.getElementById("opportunities").scrollIntoView({behavior:"smooth"})}
+      >
+        {t("View all", "Angalia zote")} →
+      </button>
+    </div>
+
+    <div className="opportunity-grid">
+      {items.slice(0, 6).map(o => (
+        <article className="opp-card" key={o.id}>
+          {o.image_url && (
+            <img
+              src={o.image_url}
+              alt={`${o.title} poster`}
+              style={{
+                width:"100%",
+                maxHeight:"190px",
+                objectFit:"contain",
+                borderRadius:"10px",
+                marginBottom:"14px"
+              }}
+            />
+          )}
+
+          <div className="card-top">
+            <span className="pill">
+              {sw ? o.categories?.name_sw : o.categories?.name_en}
+            </span>
+            <span className="verified">
+              <ShieldCheck size={13}/>
+              {t("Verified", "Imethibitishwa")}
+            </span>
+          </div>
+
+          <h3>{o.title}</h3>
+          <div className="org">{o.organization}</div>
+          <p>{o.description_short}</p>
+
+          <div className="card-meta">
+            <span>◎ {o.location || o.country || "—"}</span>
+            <span>
+              ◷ {t("Deadline", "Mwisho")}: {o.deadline || t("Not specified", "Haijaainishwa")}
+            </span>
+          </div>
+
+          <button className="text-action" onClick={() => setSelected(o)}>
+            {t("View details", "Angalia maelezo")} →
+          </button>
+        </article>
+      ))}
+
+      {!loading && items.length === 0 && (
+        <div className="empty">
+          {t(
+            "New opportunities will appear here when published.",
+            "Fursa mpya zitaonekana hapa zitakapochapishwa."
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+<section className="section listings" id="opportunities"><div className="container"><div className="section-head"><div><div className="kicker">{t("OPPORTUNITY DIRECTORY","ORODHA YA FURSA")}</div><h2>{t("Explore opportunities","Chunguza fursa")}</h2><p>{t("Browse genuine opportunities that have been reviewed before publication.","Chunguza fursa zilizopitiwa kabla ya kuchapishwa.")}</p></div><button className="refresh-btn" onClick={loadPublic}><RefreshCw size={15}/>{t("Refresh","Sasisha")}</button></div><div className="filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Search title or organization","Tafuta jina au taasisi")}/><select value={catFilter} onChange={e=>setCatFilter(e.target.value)}><option value="">{t("All categories","Makundi yote")}</option>{cats.map(c=><option key={c.id} value={c.slug}>{sw?c.name_sw:c.name_en}</option>)}</select><select value={countryFilter} onChange={e=>setCountryFilter(e.target.value)}><option value="">{t("All countries","Nchi zote")}</option>{[...new Set(items.map(x=>x.country).filter(Boolean))].sort().map(x=><option key={x}>{x}</option>)}</select><button className="clear-btn" onClick={()=>{setQuery("");setCatFilter("");setCountryFilter("")}}>{t("Clear","Ondoa")}</button></div><div className="result-count">{loading?t("Loading opportunities...","Inapakia fursa..."):`${filtered.length} ${t("verified opportunities","fursa zilizohakikiwa")}`}</div><div className="opportunity-grid">{filtered.map(o=><article className="opp-card" key={o.id}>{o.image_url&&<img src={o.image_url} alt={`${o.title} poster`} style={{width:"100%",maxHeight:"190px",objectFit:"contain",borderRadius:"10px",marginBottom:"14px"}}/>}<div className="card-top"><span className="pill">{sw?o.categories?.name_sw:o.categories?.name_en}</span><span className="verified"><ShieldCheck size={13}/> {t("Verified","Imethibitishwa")}</span></div><h3>{o.title}</h3><div className="org">{o.organization}</div><p>{o.description_short}</p><div className="card-meta"><span>◎ {o.location||o.country||"—"}</span><span>◷ {t("Deadline","Mwisho")}: {o.deadline||t("Not specified","Haijaainishwa")}</span></div><button className="text-action" onClick={()=>setSelected(o)}>{t("View details","Angalia maelezo")} →</button></article>)}{!loading&&filtered.length===0&&<div className="empty">{t("No verified opportunities are currently available. Please check again soon.","Kwa sasa hakuna fursa zilizohakikiwa. Tafadhali tembelea tena baadaye.")}</div>}</div></div></section>
 
       <section className="section"><div className="container"><div className="kicker">{t("HOW IT WORKS","INAVYOFANYA KAZI")}</div><h2>{t("From discovery to application","Kutoka kugundua hadi kutuma maombi")}</h2><div className="steps">{[[t("Discover","Gundua"),t("Browse opportunities from different fields and providers.","Chunguza fursa kutoka sekta na taasisi mbalimbali.")],[t("Check eligibility","Angalia vigezo"),t("Read the requirements, benefits and closing date.","Soma vigezo, manufaa na tarehe ya mwisho.")],[t("Prepare","Jiandae"),t("Use practical resources to prepare a strong application.","Tumia miongozo kuandaa maombi bora.")],[t("Apply","Tuma maombi"),t("Apply directly through the official provider link.","Tuma maombi kupitia kiungo rasmi.")]].map((s,i)=><div className="step-card" key={i}><span>{i+1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div></div></section>
       <section className="section about-section" id="about"><div className="container about-panel"><div className="kicker">{t("ABOUT THE HUB","KUHUSU HUB")}</div><h2>{t("Your potential deserves access.","Uwezo wako unastahili kupata fursa.")}</h2><p>{t("Student Opportunity Hub is a programme of Amka Msomi Initiative. We connect university and college students with opportunity information and practical resources to help them grow academically, professionally and personally. We start in Tanzania, with a vision to expand access further.","Student Opportunity Hub ni programu ya Amka Msomi Initiative. Tunaunganisha wanachuo na taarifa za fursa pamoja na miongozo ya vitendo ili kuwasaidia kukua kitaaluma, kikazi na kibinafsi. Tunaanza Tanzania, tukiwa na dira ya kupanua wigo zaidi.")}</p><b>Discover Opportunities. Unlock Potential.</b></div></section>
