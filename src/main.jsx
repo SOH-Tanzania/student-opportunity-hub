@@ -283,8 +283,61 @@ function App(){
 <section className="section listings" id="opportunities"><div className="container"><div className="section-head"><div><div className="kicker">{t("OPPORTUNITY DIRECTORY","ORODHA YA FURSA")}</div><h2>{t("Explore opportunities","Chunguza fursa")}</h2><p>{t("Browse genuine opportunities that have been reviewed before publication.","Chunguza fursa zilizopitiwa kabla ya kuchapishwa.")}</p></div><button className="refresh-btn" onClick={loadPublic}><RefreshCw size={15}/>{t("Refresh","Sasisha")}</button></div><div className="filters"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Search title or organization","Tafuta jina au taasisi")}/><select value={catFilter} onChange={e=>setCatFilter(e.target.value)}><option value="">{t("All categories","Makundi yote")}</option>{cats.map(c=><option key={c.id} value={c.slug}>{sw?c.name_sw:c.name_en}</option>)}</select><select value={countryFilter} onChange={e=>setCountryFilter(e.target.value)}><option value="">{t("All countries","Nchi zote")}</option>{[...new Set(items.map(x=>x.country).filter(Boolean))].sort().map(x=><option key={x}>{x}</option>)}</select><button className="clear-btn" onClick={()=>{setQuery("");setCatFilter("");setCountryFilter("")}}>{t("Clear","Ondoa")}</button></div><div className="result-count">{loading?t("Loading opportunities...","Inapakia fursa..."):`${filtered.length} ${t("verified opportunities","fursa zilizohakikiwa")}`}</div><div className="opportunity-grid">{filtered.map(o=><article className="opp-card" key={o.id}>{o.image_url&&<img src={o.image_url} alt={`${o.title} poster`} style={{width:"100%",maxHeight:"190px",objectFit:"contain",borderRadius:"10px",marginBottom:"14px"}}/>}<div className="card-top"><span className="pill">{sw?o.categories?.name_sw:o.categories?.name_en}</span><span className="verified"><ShieldCheck size={13}/> {t("Verified","Imethibitishwa")}</span></div><h3>{o.title}</h3><div className="org">{o.organization}</div><p>{o.description_short}</p><div className="card-meta"><span>◎ {o.location||o.country||"—"}</span><span>◷ {t("Deadline","Mwisho")}: {o.deadline||t("Not specified","Haijaainishwa")}</span></div><button className="text-action" onClick={()=>setSelected(o)}>{t("View details","Angalia maelezo")} →</button></article>)}{!loading&&filtered.length===0&&<div className="empty">{t("No verified opportunities are currently available. Please check again soon.","Kwa sasa hakuna fursa zilizohakikiwa. Tafadhali tembelea tena baadaye.")}</div>}</div></div></section>
 
       <section className="section"><div className="container"><div className="kicker">{t("HOW IT WORKS","INAVYOFANYA KAZI")}</div><h2>{t("From discovery to application","Kutoka kugundua hadi kutuma maombi")}</h2><div className="steps">{[[t("Discover","Gundua"),t("Browse opportunities from different fields and providers.","Chunguza fursa kutoka sekta na taasisi mbalimbali.")],[t("Check eligibility","Angalia vigezo"),t("Read the requirements, benefits and closing date.","Soma vigezo, manufaa na tarehe ya mwisho.")],[t("Prepare","Jiandae"),t("Use practical resources to prepare a strong application.","Tumia miongozo kuandaa maombi bora.")],[t("Apply","Tuma maombi"),t("Apply directly through the official provider link.","Tuma maombi kupitia kiungo rasmi.")]].map((s,i)=><div className="step-card" key={i}><span>{i+1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div></div></section>
-      <section className="section about-section" id="about"><div className="container about-panel"><div className="kicker">{t("ABOUT THE HUB","KUHUSU HUB")}</div><h2>{t("Your potential deserves access.","Uwezo wako unastahili kupata fursa.")}</h2><p>{t("Student Opportunity Hub is a programme of Amka Msomi Initiative. We connect university and college students with opportunity information and practical resources to help them grow academically, professionally and personally. We start in Tanzania, with a vision to expand access further.","Student Opportunity Hub ni programu ya Amka Msomi Initiative. Tunaunganisha wanachuo na taarifa za fursa pamoja na miongozo ya vitendo ili kuwasaidia kukua kitaaluma, kikazi na kibinafsi. Tunaanza Tanzania, tukiwa na dira ya kupanua wigo zaidi.")}</p><b>Discover Opportunities. Unlock Potential.</b></div></section>
-      <footer><div className="container footer-inner"><b>STUDENT OPPORTUNITY HUB</b><span>© {new Date().getFullYear()} · Amka Msomi Initiative</span></div></footer>
+      
+<section className="section about-section" id="about">
+  <div className="container about-panel">
+    <div className="kicker">{t("ABOUT AMKA MSOMI","KUHUSU AMKA MSOMI")}</div>
+
+    <h2>{t("Education beyond grades. Opportunities beyond limits.","Elimu zaidi ya alama. Fursa zaidi ya mipaka.")}</h2>
+
+    <p>
+      {t(
+        "Amka Msomi Initiative is committed to helping young people discover their potential, use education meaningfully and become positive contributors to society. Through Student Opportunity Hub, we connect university and college students with opportunities, information and resources that support their academic, professional and personal growth.",
+        "Amka Msomi Initiative inalenga kuwasaidia vijana kugundua uwezo wao, kuitumia elimu kwa manufaa na kuwa watu wenye mchango chanya katika jamii. Kupitia Student Opportunity Hub, tunaunganisha wanafunzi wa vyuo na taarifa za fursa pamoja na rasilimali zinazowawezesha kukua kitaaluma, kikazi na kibinafsi."
+      )}
+    </p>
+
+    <b>Learn. Apply. Grow.</b>
+  </div>
+</section>
+
+      
+<footer className="site-footer">
+  <div className="container footer-grid">
+
+    <div className="footer-brand">
+      <h3>STUDENT OPPORTUNITY HUB</h3>
+      <p>
+        Discover Opportunities. Unlock Potential.
+      </p>
+      <p>
+        Empowering students to discover opportunities
+        and unlock their potential.
+      </p>
+    </div>
+
+    <div className="footer-contact">
+      <h4>Contact Us</h4>
+      <p>📧 info@studentopportunityhub.com</p>
+      <p>📞 +255 700 000 000</p>
+      <p>📍 Tanzania</p>
+      <p>🕒 Monday – Friday, 8:00 AM – 5:00 PM</p>
+    </div>
+
+    <div className="footer-social">
+      <h4>Follow Us</h4>
+      <p>Instagram: @studentopportunityhub</p>
+      <p>Facebook: Student Opportunity Hub</p>
+    </div>
+
+  </div>
+
+  <div className="container footer-bottom">
+    <span>© {new Date().getFullYear()} Student Opportunity Hub</span>
+    <span>Powered by Amka Msomi Initiative</span>
+  </div>
+</footer>
+
     </>: <main className="admin-page"><div className="container">
       <div className="admin-header"><div><div className="kicker">STUDENT OPPORTUNITY HUB</div><h1>Admin Dashboard</h1><p>Manage, verify and publish student opportunities.</p></div><button className="back-btn" onClick={()=>{location.hash="";setAdminOpen(false)}}>← Public website</button></div>
       {!isSupabaseConfigured?<div className="notice danger">Supabase is not configured. Create your .env file using the supplied setup guide, then restart the app.</div>:!session?<div className="login-card"><ShieldCheck size={34}/><h2>Administrator login</h2><p>Sign in using the administrator account created in Supabase Authentication.</p><form onSubmit={signIn}><label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label>{authError&&<div className="notice danger">{authError}</div>}<button className="primary-btn" disabled={authBusy}>{authBusy?"Signing in...":"Sign in"}</button></form></div>:<><div className="admin-toolbar"><span>Signed in as <b>{session.user.email}</b></span><div><button className="refresh-btn" onClick={loadAdmin}><RefreshCw size={15}/> Refresh</button><button className="logout-btn" onClick={signOut}><LogOut size={15}/> Sign out</button></div></div>{message&&<div className="notice">{message}</div>}<div className="stats-row">{[["All opportunities",counts.all],["Pending verification",counts.pending],["Verified",counts.verified],["Published",counts.published],["Expired",counts.expired]].map(x=><div className="admin-stat" key={x[0]}><span>{x[0]}</span><strong>{x[1]}</strong></div>)}</div>{editing!==null?<form className="editor-card" onSubmit={saveOpportunity}><div className="editor-head"><h2>{editing==="new"?"Add opportunity":"Edit opportunity"}</h2><button type="button" className="clear-btn" onClick={()=>setEditing(null)}>Cancel</button></div><div className="form-grid">
