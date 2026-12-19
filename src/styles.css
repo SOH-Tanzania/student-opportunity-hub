@@ -705,3 +705,14 @@
     overflow-wrap: anywhere;
   }
 }
+/* ENSURE FOOTER ACCORDION CONTENT OPENS */
+
+@media (max-width: 560px) {
+  .site-footer .footer-accordion > .footer-accordion-content {
+    display: none !important;
+  }
+
+  .site-footer .footer-accordion.active > .footer-accordion-content {
+    display: block !important;
+  }
+}
