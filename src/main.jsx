@@ -48,6 +48,7 @@ function App(){
   const [message,setMessage]=useState("");
   const [tab,setTab]=useState("all");
   const [mobileMenu,setMobileMenu]=useState(false);
+const [openFooterSection,setOpenFooterSection]=useState(null);
 
   const sw=lang==="sw";
   const t=(en,swText)=>sw?swText:en;
@@ -333,58 +334,78 @@ function App(){
 
       
 
+
 <footer className="site-footer" id="contact">
   <div className="container footer-grid">
 
     <div className="footer-brand">
       <h3>STUDENT OPPORTUNITY HUB</h3>
-      <p>
-        Discover Opportunities. Unlock Potential.
-      </p>
+      <p>Discover Opportunities. Unlock Potential.</p>
       <p>
         Empowering students to discover opportunities
         and unlock their potential.
       </p>
     </div>
 
-    <div className="footer-contact">
-      <h4>Contact Us</h4>
-      <p>
-        📧 <a href="mailto:info@studentopportunityhub.com">
-          info@studentopportunityhub.com
-        </a>
-      </p>
-      <p>
-        📞 <a href="tel:+255700000000">
-          +255 700 000 000
-        </a>
-      </p>
-      <p>📍 Tanzania</p>
-      <p>🕒 Monday – Friday, 8:00 AM – 5:00 PM</p>
+    <div className={`footer-contact footer-accordion ${openFooterSection === "contact" ? "active" : ""}`}>
+      <button
+        className="footer-accordion-title"
+        onClick={() => setOpenFooterSection(openFooterSection === "contact" ? null : "contact")}
+        aria-expanded={openFooterSection === "contact"}
+      >
+        <span>Contact Us</span>
+        <span className="footer-accordion-icon">{openFooterSection === "contact" ? "−" : "+"}</span>
+      </button>
+
+      <div className="footer-accordion-content">
+        <p>📧 <a href="mailto:info@studentopportunityhub.com">info@studentopportunityhub.com</a></p>
+        <p>📞 <a href="tel:+255700000000">+255 700 000 000</a></p>
+        <p>📍 Tanzania</p>
+        <p>🕒 Monday – Friday, 8:00 AM – 5:00 PM</p>
+      </div>
     </div>
 
-    
-<div className="footer-links">
-  <h4>Quick Links</h4>
+    <div className={`footer-links footer-accordion ${openFooterSection === "links" ? "active" : ""}`}>
+      <button
+        className="footer-accordion-title"
+        onClick={() => setOpenFooterSection(openFooterSection === "links" ? null : "links")}
+        aria-expanded={openFooterSection === "links"}
+      >
+        <span>Quick Links</span>
+        <span className="footer-accordion-icon">{openFooterSection === "links" ? "−" : "+"}</span>
+      </button>
 
-  <a href="#home">Home</a>
-  <a href="#opportunities">Opportunities</a>
-  <a href="#categories">Opportunity Categories</a>
-  <a href="#about">About Us</a>
-  <a href="#contact">Contact Us</a>
-</div>
-<div className="footer-social">
-      <h4>Follow Us</h4>
-      <p>
-        Instagram: <a href="https://www.instagram.com/studentopportunityhub/" target="_blank" rel="noreferrer">
-          @studentopportunityhub
-        </a>
-      </p>
-      <p>
-        Facebook: <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
-          Student Opportunity Hub
-        </a>
-      </p>
+      <div className="footer-accordion-content">
+        <a href="#home">Home</a>
+        <a href="#opportunities">Opportunities</a>
+        <a href="#categories">Opportunity Categories</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </div>
+
+    <div className={`footer-social footer-accordion ${openFooterSection === "social" ? "active" : ""}`}>
+      <button
+        className="footer-accordion-title"
+        onClick={() => setOpenFooterSection(openFooterSection === "social" ? null : "social")}
+        aria-expanded={openFooterSection === "social"}
+      >
+        <span>Follow Us</span>
+        <span className="footer-accordion-icon">{openFooterSection === "social" ? "−" : "+"}</span>
+      </button>
+
+      <div className="footer-accordion-content">
+        <p>
+          Instagram: <a href="https://www.instagram.com/studentopportunityhub/" target="_blank" rel="noreferrer">
+            @studentopportunityhub
+          </a>
+        </p>
+        <p>
+          Facebook: <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
+            Student Opportunity Hub
+          </a>
+        </p>
+      </div>
     </div>
 
   </div>
@@ -394,6 +415,7 @@ function App(){
     <span>Powered by Amka Msomi Initiative</span>
   </div>
 </footer>
+
 
     </>: <main className="admin-page"><div className="container">
       <div className="admin-header"><div><div className="kicker">STUDENT OPPORTUNITY HUB</div><h1>Admin Dashboard</h1><p>Manage, verify and publish student opportunities.</p></div><button className="back-btn" onClick={()=>{location.hash="";setAdminOpen(false)}}>← Public website</button></div>
