@@ -187,15 +187,45 @@ function App(){
   });
 
   return <div>
-    <div className="topbar"><div className="container topbar-inner"><span>{t("A programme of Amka Msomi Initiative","Programu ya Amka Msomi Initiative")}</span><span>{t("Opportunities for students • Free access","Fursa kwa wanachuo • Upatikanaji bure")}</span></div></div>
-    <header className="nav"><div className="container nav-inner">
-      <a className="brand" href="#"><span className="brand-mark">✦</span><span>STUDENT OPPORTUNITY HUB<small>AMKA MSOMI INITIATIVE</small></span></a>
-      <nav className={mobileMenu?"nav-links open":"nav-links"}><a href="#opportunities">{t("Opportunities","Fursa")}</a><a href="#categories">{t("Categories","Makundi")}</a><a href="#about">{t("About","Kuhusu")}</a></nav>
+   <header className="nav"><div className="container nav-inner">
+          <a className="brand" href="#"><span className="brand-mark">✦</span><span>STUDENT OPPORTUNITY HUB<small>AMKA MSOMI INITIATIVE</small></span></a>
+     
+<nav className={mobileMenu ? "nav-links open" : "nav-links"}>
+  <a href="#home" onClick={() => setMobileMenu(false)}>
+    {t("Home", "Nyumbani")}
+  </a>
+
+  <a href="#opportunities" onClick={() => setMobileMenu(false)}>
+    {t("Opportunities", "Fursa")}
+  </a>
+
+  <a href="#categories" onClick={() => setMobileMenu(false)}>
+    {t("Opportunity Categories", "Makundi ya Fursa")}
+  </a>
+
+ <a href="#about" onClick={(e) => {
+  e.preventDefault();
+  setMobileMenu(false);
+  setTimeout(() => {
+    document.getElementById("about")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 100);
+}}>
+    {t("About Us", "Kuhusu Sisi")}
+  </a>
+
+  <a href="#contact" onClick={() => setMobileMenu(false)}>
+    {t("Contact Us", "Wasiliana Nasi")}
+  </a>
+</nav>
+
       <div className="nav-actions"><button className="lang-btn" onClick={()=>setLang(sw?"en":"sw")}><Languages size={16}/>{sw?"EN":"SW"}</button><button className="icon-btn mobile-toggle" onClick={()=>setMobileMenu(!mobileMenu)}>{mobileMenu?<X/>:<Menu/>}</button><button className="admin-link" onClick={()=>{location.hash="admin";setAdminOpen(true)}}><ShieldCheck size={16}/>{t("Admin","Msimamizi")}</button></div>
     </div></header>
 
     {!adminOpen ? <>
-      <section className="hero"><div className="container hero-grid"><div><div className="eyebrow"><span className="pulse"></span>{t("YOUR NEXT STEP STARTS HERE","HATUA YAKO INAYOFUATA INAANZIA HAPA")}</div><h1>{t("Discover opportunities.","Gundua fursa.")}<br/><span>{t("Unlock your potential.","Fungua uwezo wako.")}</span></h1><p>{t("Find scholarships, internships, fellowships, training and other opportunities selected for university and college students in Tanzania.","Pata taarifa za ufadhili wa masomo, internship, fellowship, mafunzo na fursa nyingine kwa wanachuo nchini Tanzania.")}</p><div className="hero-search"><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Search opportunities...","Tafuta fursa...")}/><button onClick={()=>document.getElementById("opportunities").scrollIntoView({behavior:"smooth"})}>{t("Search","Tafuta")} →</button></div><div className="hero-note">{t("Free access • Bilingual • Verified opportunities","Bure • Lugha mbili • Fursa zilizohakikiwa")}</div></div><aside className="hero-panel"><h3>{t("A clearer path to your next opportunity","Njia rahisi ya kufikia fursa yako inayofuata")}</h3><div className="stat-grid"><div><strong>{categories.length.toString().padStart(2,"0")}</strong><small>{t("Categories","Makundi")}</small></div><div><strong>02</strong><small>{t("Languages","Lugha")}</small></div><div><strong>100%</strong><small>{t("Free access","Bure")}</small></div><div><strong>24/7</strong><small>{t("Explore online","Mtandaoni")}</small></div></div><p>{t("Always confirm details with the official opportunity provider before applying.","Hakiki taarifa kwa mtoa fursa rasmi kabla ya kutuma maombi.")}</p></aside></div></section>
+      <section className="hero" id="home"><div className="container hero-grid"><div><div className="eyebrow"><span className="pulse"></span>{t("YOUR NEXT STEP STARTS HERE","HATUA YAKO INAYOFUATA INAANZIA HAPA")}</div><h1>{t("Discover opportunities.","Gundua fursa.")}<br/><span>{t("Unlock your potential.","Fungua uwezo wako.")}</span></h1><p>{t("Find scholarships, internships, fellowships, training and other opportunities selected for university and college students in Tanzania.","Pata taarifa za ufadhili wa masomo, internship, fellowship, mafunzo na fursa nyingine kwa wanachuo nchini Tanzania.")}</p><div className="hero-search"><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Search opportunities...","Tafuta fursa...")}/><button onClick={()=>document.getElementById("opportunities").scrollIntoView({behavior:"smooth"})}>{t("Search","Tafuta")} →</button></div><div className="hero-note">{t("Free access • Bilingual • Verified opportunities","Bure • Lugha mbili • Fursa zilizohakikiwa")}</div></div><aside className="hero-panel"><h3>{t("A clearer path to your next opportunity","Njia rahisi ya kufikia fursa yako inayofuata")}</h3><div className="stat-grid"><div><strong>{categories.length.toString().padStart(2,"0")}</strong><small>{t("Categories","Makundi")}</small></div><div><strong>02</strong><small>{t("Languages","Lugha")}</small></div><div><strong>100%</strong><small>{t("Free access","Bure")}</small></div><div><strong>24/7</strong><small>{t("Explore online","Mtandaoni")}</small></div></div><p>{t("Always confirm details with the official opportunity provider before applying.","Hakiki taarifa kwa mtoa fursa rasmi kabla ya kutuma maombi.")}</p></aside></div></section>
 
       <section className="section" id="categories"><div className="container"><div className="section-head"><div><div className="kicker">{t("EXPLORE BY INTEREST","TAFUTA KWA KUNDI")}</div><h2>{t("What opportunity are you looking for?","Unatafuta fursa ya aina gani?")}</h2><p>{t("Choose a category to discover opportunities that match your goals.","Chagua kundi ili kuona fursa zinazolingana na malengo yako.")}</p></div></div><div className="category-grid">{categories.map(c=><button key={c[0]} className={"category "+(catFilter===c[0]?"active":"")} onClick={()=>{setCatFilter(catFilter===c[0]?"":c[0]);document.getElementById("opportunities").scrollIntoView({behavior:"smooth"})}}><span>{c[3]}</span><div><b>{sw?c[2]:c[1]}</b><small>{t("Explore opportunities","Chunguza fursa")}</small></div></button>)}</div></div></section>
 
@@ -302,7 +332,8 @@ function App(){
 </section>
 
       
-<footer className="site-footer">
+
+<footer className="site-footer" id="contact">
   <div className="container footer-grid">
 
     <div className="footer-brand">
@@ -318,16 +349,42 @@ function App(){
 
     <div className="footer-contact">
       <h4>Contact Us</h4>
-      <p>📧 info@studentopportunityhub.com</p>
-      <p>📞 +255 700 000 000</p>
+      <p>
+        📧 <a href="mailto:info@studentopportunityhub.com">
+          info@studentopportunityhub.com
+        </a>
+      </p>
+      <p>
+        📞 <a href="tel:+255700000000">
+          +255 700 000 000
+        </a>
+      </p>
       <p>📍 Tanzania</p>
       <p>🕒 Monday – Friday, 8:00 AM – 5:00 PM</p>
     </div>
 
-    <div className="footer-social">
+    
+<div className="footer-links">
+  <h4>Quick Links</h4>
+
+  <a href="#home">Home</a>
+  <a href="#opportunities">Opportunities</a>
+  <a href="#categories">Opportunity Categories</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact Us</a>
+</div>
+<div className="footer-social">
       <h4>Follow Us</h4>
-      <p>Instagram: @studentopportunityhub</p>
-      <p>Facebook: Student Opportunity Hub</p>
+      <p>
+        Instagram: <a href="https://www.instagram.com/studentopportunityhub/" target="_blank" rel="noreferrer">
+          @studentopportunityhub
+        </a>
+      </p>
+      <p>
+        Facebook: <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
+          Student Opportunity Hub
+        </a>
+      </p>
     </div>
 
   </div>
