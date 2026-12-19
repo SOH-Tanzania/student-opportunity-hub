@@ -716,3 +716,37 @@
     display: block !important;
   }
 }
+
+/* FIX MOBILE BRAND LOGO */
+
+@media (max-width: 560px) {
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    flex: 1;
+    min-width: 0;
+    gap: 7px;
+    font-size: 9px;
+  }
+
+  .brand-mark {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand > span:last-child {
+    min-width: 0;
+    font-size: 9px;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+  }
+
+  .brand small {
+    font-size: 6px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+}
