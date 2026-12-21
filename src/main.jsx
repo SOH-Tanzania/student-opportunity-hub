@@ -1072,22 +1072,20 @@ function App() {
             </div>
           </section>
 
-          {/* RETURN TO QUICK LINKS BUTTON */}
+          {/* RETURN TO FOOTER BUTTON */}
           {showBackToQuickLinks && (
             <button
+              type="button"
               className="back-to-quicklinks"
               onClick={() => {
                 document.getElementById("contact")?.scrollIntoView({
                   behavior: "smooth",
                   block: "start"
                 });
-
-                setTimeout(() => {
-                  setShowBackToQuickLinks(false);
-                }, 700);
+                setShowBackToQuickLinks(false);
               }}
             >
-              Rudi kwenye Quick Links ↓
+              {t("Back to Bottom ↓", "Rudi Chini ↓")}
             </button>
           )}
 
@@ -1113,6 +1111,7 @@ function App() {
                 }`}
               >
                 <button
+                  type="button"
                   className="footer-accordion-title"
                   onClick={() =>
                     setOpenFooterSection(
@@ -1121,15 +1120,27 @@ function App() {
                   }
                   aria-expanded={openFooterSection === "contact"}
                 >
-                  <span>Contact Us</span>
-
-                  <span className="footer-accordion-icon">
-                    {openFooterSection === "contact" ? "−" : "+"}
-                  </span>
+                  <span>{t("Contact Us", "Wasiliana Nasi")}</span>
                 </button>
 
                 <div className="footer-accordion-content">
-                  {/* Weka hapa email na namba zako rasmi za mawasiliano. */}
+                  <p>
+                    <strong>{t("Email:", "Barua pepe:")}</strong>{" "}
+                    <a href="mailto:info@studentopportunityhub.com">
+                      info@studentopportunityhub.com
+                    </a>
+                  </p>
+
+                  <p>
+                    <strong>{t("Phone:", "Simu:")}</strong>{" "}
+                    <a href="tel:+255700000000">
+                      +255 700 000 000
+                    </a>
+                  </p>
+
+                  <p>
+                    <strong>{t("Location:", "Mahali:")}</strong> Tanzania
+                  </p>
                 </div>
               </div>
 
@@ -1140,6 +1151,7 @@ function App() {
                 }`}
               >
                 <button
+                  type="button"
                   className="footer-accordion-title"
                   onClick={() =>
                     setOpenFooterSection(
@@ -1148,11 +1160,8 @@ function App() {
                   }
                   aria-expanded={openFooterSection === "links"}
                 >
-                  <span>Quick Links</span>
+                  <span>{t("Quick Links", "Viungo Muhimu")}</span>
 
-                  <span className="footer-accordion-icon">
-                    {openFooterSection === "links" ? "−" : "+"}
-                  </span>
                 </button>
 
                 <div className="footer-accordion-content">
@@ -1160,35 +1169,35 @@ function App() {
                     href="#home"
                     onClick={() => setShowBackToQuickLinks(true)}
                   >
-                    Home
+                    {t("Home", "Mwanzo")}
                   </a>
 
                   <a
                     href="#opportunities"
                     onClick={() => setShowBackToQuickLinks(true)}
                   >
-                    Opportunities
+                    {t("Opportunities", "Fursa")}
                   </a>
 
                   <a
                     href="#categories"
                     onClick={() => setShowBackToQuickLinks(true)}
                   >
-                    Opportunity Categories
+                    {t("Opportunity Categories", "Aina za Fursa")}
                   </a>
 
                   <a
                     href="#about"
                     onClick={() => setShowBackToQuickLinks(true)}
                   >
-                    About Us
+                    {t("About Us", "Kuhusu Sisi")}
                   </a>
 
                   <a
                     href="#contact"
                     onClick={() => setShowBackToQuickLinks(false)}
                   >
-                    Contact Us
+                    {t("Contact Us", "Wasiliana Nasi")}
                   </a>
                 </div>
               </div>
@@ -1200,6 +1209,7 @@ function App() {
                 }`}
               >
                 <button
+                  type="button"
                   className="footer-accordion-title"
                   onClick={() =>
                     setOpenFooterSection(
@@ -1208,11 +1218,8 @@ function App() {
                   }
                   aria-expanded={openFooterSection === "social"}
                 >
-                  <span>Follow Us</span>
+                  <span>{t("Follow Us", "Tufuatilie")}</span>
 
-                  <span className="footer-accordion-icon">
-                    {openFooterSection === "social" ? "−" : "+"}
-                  </span>
                 </button>
 
                 <div className="footer-accordion-content">
