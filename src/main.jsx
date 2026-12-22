@@ -634,47 +634,50 @@ function App() {
                   )}
                 </div>
               </div>
+<div className="hero-visual">
+  <img
+    src="/student-collaboration-hero.png"
+    alt="University students collaborating on a laptop"
+  />
 
-              <aside className="hero-panel">
-                <h3>
-                  {t(
-                    "A clearer path to your next opportunity",
-                    "Njia rahisi ya kufikia fursa yako inayofuata"
-                  )}
-                </h3>
+  <aside className="hero-panel">
+    <h3>
+      {t(
+        "A clearer path to your next opportunity",
+        "Njia rahisi ya kufikia fursa yako inayofuata"
+      )}
+    </h3>
 
-                <div className="stat-grid">
-                  <div>
-                    <strong>
-                      {categories.length.toString().padStart(2, "0")}
-                    </strong>
-                    <small>{t("Categories", "Makundi")}</small>
-                  </div>
+    <div className="stat-grid">
+      <div>
+        <strong>{categories.length.toString().padStart(2, "0")}</strong>
+        <small>{t("Categories", "Makundi")}</small>
+      </div>
 
-                  <div>
-                    <strong>02</strong>
-                    <small>{t("Languages", "Lugha")}</small>
-                  </div>
+      <div>
+        <strong>02</strong>
+        <small>{t("Languages", "Lugha")}</small>
+      </div>
 
-                  <div>
-                    <strong>100%</strong>
-                    <small>{t("Free access", "Bure")}</small>
-                  </div>
+      <div>
+        <strong>100%</strong>
+        <small>{t("Free access", "Bure")}</small>
+      </div>
 
-                  <div>
-                    <strong>24/7</strong>
-                    <small>{t("Explore online", "Mtandaoni")}</small>
-                  </div>
-                </div>
+      <div>
+        <strong>24/7</strong>
+        <small>{t("Explore online", "Mtandaoni")}</small>
+      </div>
+    </div>
 
-                <p>
-                  {t(
-                    "Always confirm details with the official opportunity provider before applying.",
-                    "Hakiki taarifa kwa mtoa fursa rasmi kabla ya kutuma maombi."
-                  )}
-                </p>
-              </aside>
-            </div>
+    <p>
+      {t(
+        "Always confirm details with the official opportunity provider before applying.",
+        "Hakiki taarifa kwa mtoa fursa rasmi kabla ya kutuma maombi."
+      )}
+    </p>
+  </aside>
+</div>            </div>
           </section>
 
           {/* CATEGORIES */}
