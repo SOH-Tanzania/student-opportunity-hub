@@ -1103,3 +1103,21 @@
     font-size: 23px;
   }
 }
+@media (max-width: 850px) {
+  .hero {
+    background:
+      linear-gradient(
+        rgba(25, 29, 105, 0.68),
+        rgba(46, 49, 146, 0.78)
+      ),
+      url("/student-collaboration-hero.png") center center / cover no-repeat !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    background-position: center center !important;
+    background-size: cover !important;
+    min-height: 650px;
+  }
+}
