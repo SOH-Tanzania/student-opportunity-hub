@@ -1090,3 +1090,133 @@
     min-height: 650px;
   }
 }
+
+/* =====================================
+   HERO - FULL BACKGROUND IMAGE
+===================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 24, 75, 0.88) 0%,
+      rgba(31, 37, 112, 0.72) 55%,
+      rgba(16, 24, 75, 0.65) 100%
+    ),
+    url("/student-collaboration-hero.png") center center / cover no-repeat !important;
+  color: #ffffff;
+  padding: 76px 0 68px;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Remove separate image */
+.hero-visual > img {
+  display: none !important;
+}
+
+/* Statistics panel */
+.hero-visual .hero-panel {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 25px;
+  background: rgba(10, 18, 65, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.hero-visual .hero-panel h3 {
+  color: #ffffff;
+}
+
+.hero-visual .stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hero-visual .stat-grid div {
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13px;
+  padding: 16px;
+}
+
+.hero-visual .stat-grid strong {
+  display: block;
+  color: #ffffff;
+  font-size: 27px;
+}
+
+.hero-visual .stat-grid small,
+.hero-visual .hero-panel p {
+  color: #f0f2ff;
+}
+
+.hero-visual .hero-panel p {
+  font-size: 11px;
+  margin: 15px 0 0;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+  .hero {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(16, 24, 75, 0.76),
+        rgba(16, 24, 75, 0.84)
+      ),
+      url("/student-collaboration-hero.png") center center / cover no-repeat !important;
+    min-height: 650px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 53px 0;
+    min-height: 650px;
+    background-position: center center !important;
+  }
+
+  .hero-grid {
+    gap: 28px;
+  }
+
+  .hero-visual .hero-panel {
+    padding: 18px;
+  }
+
+  .hero-visual .stat-grid strong {
+    font-size: 23px;
+  }
+}
