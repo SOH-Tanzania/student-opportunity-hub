@@ -1072,43 +1072,12 @@
   color: #e0e7ff;
   margin: 15px 0 0;
 }
-
-/* Mobile layout */
-@media (max-width: 850px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .hero-visual {
-    width: 100%;
-    max-width: 520px;
-  }
-}
-
-@media (max-width: 560px) {
-  .hero {
-    padding: 53px 0;
-  }
-
-  .hero-grid {
-    gap: 28px;
-  }
-
-  .hero-visual .hero-panel {
-    padding: 18px;
-  }
-
-  .hero-visual .stat-grid strong {
-    font-size: 23px;
-  }
-}
 @media (max-width: 850px) {
   .hero {
     background:
       linear-gradient(
-        rgba(25, 29, 105, 0.68),
-        rgba(46, 49, 146, 0.78)
+        rgba(25, 29, 105, 0.30),
+        rgba(25, 29, 105, 0.45)
       ),
       url("/student-collaboration-hero.png") center center / cover no-repeat !important;
   }
@@ -1116,8 +1085,8 @@
 
 @media (max-width: 560px) {
   .hero {
-    background-position: center center !important;
     background-size: cover !important;
+    background-position: center center !important;
     min-height: 650px;
   }
 }
